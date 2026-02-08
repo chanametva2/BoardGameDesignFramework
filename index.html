@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Board Game Design Framework | เครื่องมือออกแบบบอร์ดเกม</title>
+  <meta name="description"
+    content="เครื่องมือช่วยออกแบบบอร์ดเกมแบบขั้นตอน ตั้งแต่ Concept, Structure, Fun จนถึง Make It" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <div class="logo-icon">🎲</div>
+          <h1>Board Game Designer</h1>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-ghost" id="resetBtn">
+            <span class="icon">↺</span> รีเซ็ต
+          </button>
+          <button class="btn btn-primary" id="exportBtn">
+            <span class="icon">📄</span> ส่งออก
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-steps">
+        <div class="progress-step active" data-step="1">
+          <div class="step-icon">💡</div>
+          <span class="step-label">CONCEPT</span>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-step" data-step="2">
+          <div class="step-icon">🏗️</div>
+          <span class="step-label">STRUCTURE</span>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-step" data-step="3">
+          <div class="step-icon">🎮</div>
+          <span class="step-label">FUN</span>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-step" data-step="4">
+          <div class="step-icon">🔧</div>
+          <span class="step-label">MAKE IT</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Step 1: CONCEPT -->
+      <section class="step-section" id="step-1">
+        <div class="step-header">
+          <div class="step-badge">ขั้นที่ 1</div>
+          <h2 class="step-title">CONCEPT</h2>
+          <p class="step-subtitle">💡 Brainstorm Ideas - กำหนด Theme และไอเดียของเกม</p>
+        </div>
+
+        <div class="concept-container">
+          <!-- Left: Input Form -->
+          <div class="concept-form-column">
+            <div class="card glass-card">
+              <div class="card-header">
+                <h3>🎭 THEME - Idea Story Mood</h3>
+                <p class="card-description">เรื่องราวหลักที่ต้องการสื่อสารผ่านเกม</p>
+              </div>
+              <div class="card-body">
+                <div class="input-group">
+                  <label for="who">👤 ใคร (ตัวละครหลัก)</label>
+                  <textarea id="who" class="input-field" placeholder="ใครเป็นตัวละครหลักในเกม?"
+                    data-save="concept.who"></textarea>
+                </div>
+                <div class="input-group">
+                  <label for="feeling">💭 รู้สึก (อารมณ์)</label>
+                  <textarea id="feeling" class="input-field" placeholder="ความรู้สึกหรืออารมณ์ที่ต้องการสื่อ?"
+                    data-save="concept.feeling"></textarea>
+                </div>
+                <div class="input-group">
+                  <label for="action">⚡ ทำอะไร (Action)</label>
+                  <textarea id="action" class="input-field" placeholder="ตัวละครทำอะไรในเกม?"
+                    data-save="concept.action"></textarea>
+                </div>
+                <div class="input-group">
+                  <label for="goal">🎯 เป้าหมาย</label>
+                  <textarea id="goal" class="input-field" placeholder="เป้าหมายหลักคืออะไร?"
+                    data-save="concept.goal"></textarea>
+                </div>
+                <div class="input-group">
+                  <label for="obstacle">🚧 อุปสรรค</label>
+                  <textarea id="obstacle" class="input-field" placeholder="อุปสรรคที่ต้องเผชิญ?"
+                    data-save="concept.obstacle"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Theme Image -->
+          <div class="concept-image-sidebar">
+            <div class="card glass-card concept-image-card">
+              <img src="/image/Theme/T01.jpg" alt="Theme: Idea Story Mood">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 2: STRUCTURE -->
+      <section class="step-section hidden" id="step-2">
+        <div class="step-header">
+          <div class="step-badge">ขั้นที่ 2</div>
+          <h2 class="step-title">STRUCTURE</h2>
+          <p class="step-subtitle">🏗️ Select Core Condition - เลือกเงื่อนไขพื้นฐานของเกม</p>
+        </div>
+
+        <div class="structure-container">
+          <!-- Left: Categories Column -->
+          <div class="structure-categories-column">
+            <!-- Turn Order -->
+            <div class="card glass-card">
+              <div class="card-header">
+                <h3>⏱️ TURN ORDER - จังหวะการเล่น</h3>
+                <p class="card-description">กำหนดจังหวะเวลาในการเล่น ส่งผลต่อเวลาในการคิด หรือความลุ้นในเกม</p>
+              </div>
+              <div class="card-body">
+                <div class="option-grid">
+                  <label class="option-card" data-save="structure.turnOrder" data-value="fixed"
+                    data-structure-id="turn-fixed">
+                    <input type="radio" name="turnOrder" value="fixed">
+                    <div class="option-content">
+                      <div class="option-icon">👆</div>
+                      <h4>Fixed Turn Order</h4>
+                      <p>เล่นทีละคน ตามลำดับที่กำหนดไว้</p>
+                    </div>
+                  </label>
+                  <label class="option-card" data-save="structure.turnOrder" data-value="simultaneous"
+                    data-structure-id="turn-simultaneous">
+                    <input type="radio" name="turnOrder" value="simultaneous">
+                    <div class="option-content">
+                      <div class="option-icon">👥</div>
+                      <h4>Simultaneous Action</h4>
+                      <p>ผู้เล่นทุกคนทำ action ไปพร้อมกัน</p>
+                    </div>
+                  </label>
+                  <label class="option-card" data-save="structure.turnOrder" data-value="dynamic"
+                    data-structure-id="turn-dynamic">
+                    <input type="radio" name="turnOrder" value="dynamic">
+                    <div class="option-content">
+                      <div class="option-icon">🔄</div>
+                      <h4>Dynamic Round</h4>
+                      <p>ลำดับเปลี่ยนตามเงื่อนไขในแต่ละรอบ</p>
+                    </div>
+                  </label>
+                  <label class="option-card" data-save="structure.turnOrder" data-value="realtime"
+                    data-structure-id="turn-realtime">
+                    <input type="radio" name="turnOrder" value="realtime">
+                    <div class="option-content">
+                      <div class="option-icon">⚡</div>
+                      <h4>Real-Time</h4>
+                      <p>แข่งความเร็ว ใครเร็วใครได้</p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Challenge -->
+            <div class="card glass-card">
+              <div class="card-header">
+                <h3>🎯 CHALLENGE - ความท้าทาย</h3>
+                <p class="card-description">กำหนดความท้าทายหลักของเกม</p>
+              </div>
+              <div class="card-body">
+                <div class="option-grid">
+                  <label class="option-card" data-save="structure.challenge" data-value="competitive"
+                    data-structure-id="challenge-competitive">
+                    <input type="radio" name="challenge" value="competitive">
+                    <div class="option-content">
+                      <div class="option-icon">⚔️</div>
+                      <h4>Competitive</h4>
+                      <p>แข่งขันกันหาผู้ชนะ</p>
+                    </div>
+                  </label>
+                  <label class="option-card" data-save="structure.challenge" data-value="cooperative"
+                    data-structure-id="challenge-cooperative">
+                    <input type="radio" name="challenge" value="cooperative">
+                    <div class="option-content">
+                      <div class="option-icon">🤝</div>
+                      <h4>Co-Operative</h4>
+                      <p>ร่วมมือกัน แพ้หรือชนะด้วยกัน</p>
+                    </div>
+                  </label>
+                  <label class="option-card" data-save="structure.challenge" data-value="team"
+                    data-structure-id="challenge-team">
+                    <input type="radio" name="challenge" value="team">
+                    <div class="option-content">
+                      <div class="option-icon">👨‍👩‍👧‍👦</div>
+                      <h4>Team</h4>
+                      <p>แบ่งผู้เล่นเป็นทีม</p>
+                    </div>
+                  </label>
+                  <label class="option-card" data-save="structure.challenge" data-value="solo"
+                    data-structure-id="challenge-solo">
+                    <input type="radio" name="challenge" value="solo">
+                    <div class="option-content">
+                      <div class="option-icon">🎭</div>
+                      <h4>Solo</h4>
+                      <p>เล่นได้คนเดียว</p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Winning -->
+            <div class="card glass-card">
+              <div class="card-header">
+                <h3>🏆 WINNING - เงื่อนไขชนะ</h3>
+                <p class="card-description">กำหนดเงื่อนไขตัดสินผู้ชนะ</p>
+              </div>
+              <div class="card-body">
+                <div class="option-grid">
+                  <label class="option-card" data-save="structure.winning" data-value="race"
+                    data-structure-id="winning-race">
+                    <input type="radio" name="winning" value="race">
+                    <div class="option-content">
+                      <div class="option-icon">🏃</div>
+                      <h4>Race</h4>
+                      <p>เป็นคนแรกที่ถึงเป้าหมาย</p>
+                    </div>
+                  </label>
+                  <label class="option-card" data-save="structure.winning" data-value="points"
+                    data-structure-id="winning-points">
+                    <input type="radio" name="winning" value="points">
+                    <div class="option-content">
+                      <div class="option-icon">💯</div>
+                      <h4>Victory Points</h4>
+                      <p>ได้คะแนนมากที่สุด</p>
+                    </div>
+                  </label>
+                  <label class="option-card" data-save="structure.winning" data-value="elimination"
+                    data-structure-id="winning-elimination">
+                    <input type="radio" name="winning" value="elimination">
+                    <div class="option-content">
+                      <div class="option-icon">👑</div>
+                      <h4>Player Elimination</h4>
+                      <p>เหลือรอดคนสุดท้าย</p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- End Game -->
+            <div class="card glass-card">
+              <div class="card-header">
+                <h3>🔚 END - เงื่อนไขจบเกม</h3>
+                <p class="card-description">กำหนดเงื่อนไขการจบเกม</p>
+              </div>
+              <div class="card-body">
+                <div class="option-grid">
+                  <label class="option-card" data-save="structure.endGame" data-value="rounds"
+                    data-structure-id="end-rounds">
+                    <input type="radio" name="endGame" value="rounds">
+                    <div class="option-content">
+                      <div class="option-icon">🔢</div>
+                      <h4>Fixed Rounds</h4>
+                      <p>เล่นครบรอบที่กำหนด</p>
+                    </div>
+                  </label>
+                  <label class="option-card" data-save="structure.endGame" data-value="mission"
+                    data-structure-id="end-mission">
+                    <input type="radio" name="endGame" value="mission">
+                    <div class="option-content">
+                      <div class="option-icon">✅</div>
+                      <h4>Complete Mission</h4>
+                      <p>บรรลุเป้าหมาย</p>
+                    </div>
+                  </label>
+                  <label class="option-card" data-save="structure.endGame" data-value="time"
+                    data-structure-id="end-time">
+                    <input type="radio" name="endGame" value="time">
+                    <div class="option-content">
+                      <div class="option-icon">⏰</div>
+                      <h4>Time Limit</h4>
+                      <p>จำกัดเวลา</p>
+                    </div>
+                  </label>
+                  <label class="option-card" data-save="structure.endGame" data-value="resources"
+                    data-structure-id="end-resources">
+                    <input type="radio" name="endGame" value="resources">
+                    <div class="option-content">
+                      <div class="option-icon">📦</div>
+                      <h4>Resources Out</h4>
+                      <p>ทรัพยากรหมด</p>
+                    </div>
+                  </label>
+                  <label class="option-card" data-save="structure.endGame" data-value="deck"
+                    data-structure-id="end-deck">
+                    <input type="radio" name="endGame" value="deck">
+                    <div class="option-content">
+                      <div class="option-icon">🎴</div>
+                      <h4>Deck Depleted</h4>
+                      <p>ไพ่หมด</p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Details Sidebar -->
+          <div class="structure-details-sidebar">
+            <div class="image-card hidden" id="structureImageCard">
+              <img id="structureDetailImage" src="" alt="">
+            </div>
+            <div class="details-card">
+              <div class="details-placeholder" id="structurePlaceholder">
+                <div class="placeholder-icon">🏗️</div>
+                <p>เลื่อนเมาส์ไปวางบนตัวเลือก เพื่อดูรายละเอียด</p>
+              </div>
+              <div class="details-content hidden" id="structureDetailsContent">
+                <div class="details-header">
+                  <span class="detail-icon" id="structureDetailIcon"></span>
+                  <h3 class="detail-title" id="structureDetailTitle"></h3>
+                </div>
+                <p class="detail-description" id="structureDetailDescription"></p>
+                <div class="detail-section">
+                  <h4>🎮 ตัวอย่างเกม</h4>
+                  <div class="example-tags" id="structureDetailExamples"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 3: FUN -->
+      <section class="step-section hidden" id="step-3">
+        <div class="step-header">
+          <div class="step-badge">ขั้นที่ 3</div>
+          <h2 class="step-title">FUN</h2>
+          <p class="step-subtitle">🎮 Select 2 Main Fun Elements - เลือก 2 ความสนุกหลักของเกม</p>
+          <div class="selection-counter">
+            <span id="funCount">0</span>/2 เลือกแล้ว
+          </div>
+        </div>
+
+        <div class="fun-container">
+          <!-- Left Column: Fun Categories -->
+          <div class="fun-categories-column">
+            <!-- Fun with Players -->
+            <div class="card glass-card fun-category">
+              <div class="card-header">
+                <h3>👥 FUN WITH PLAYERS</h3>
+                <p class="card-description">ความสนุกในการเล่นกับผู้เล่นอื่น</p>
+              </div>
+              <div class="card-body">
+                <div class="fun-options">
+                  <label class="fun-chip" data-category="players" data-fun-id="take-that">
+                    <input type="checkbox" name="funElements" value="take-that">
+                    <span class="chip-content">
+                      <span class="chip-icon">💢</span>
+                      <span class="chip-label">Take That (แกล้งกัน)</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="players" data-fun-id="negotiation">
+                    <input type="checkbox" name="funElements" value="negotiation">
+                    <span class="chip-content">
+                      <span class="chip-icon">🤝</span>
+                      <span class="chip-label">Negotiation (เจรจา)</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="players" data-fun-id="betting">
+                    <input type="checkbox" name="funElements" value="betting">
+                    <span class="chip-content">
+                      <span class="chip-icon">🎰</span>
+                      <span class="chip-label">Betting/Bluffing (เดิมพัน)</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="players" data-fun-id="auction">
+                    <input type="checkbox" name="funElements" value="auction">
+                    <span class="chip-content">
+                      <span class="chip-icon">💰</span>
+                      <span class="chip-label">Auction (ประมูล)</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="players" data-fun-id="voting">
+                    <input type="checkbox" name="funElements" value="voting">
+                    <span class="chip-content">
+                      <span class="chip-icon">🗳️</span>
+                      <span class="chip-label">Voting (โหวต)</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="players" data-fun-id="clues">
+                    <input type="checkbox" name="funElements" value="clues">
+                    <span class="chip-content">
+                      <span class="chip-icon">🔍</span>
+                      <span class="chip-label">Clues (ใบ้คำ)</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="players" data-fun-id="roleplay">
+                    <input type="checkbox" name="funElements" value="roleplay">
+                    <span class="chip-content">
+                      <span class="chip-icon">🎭</span>
+                      <span class="chip-label">Role Playing</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fun with Management -->
+            <div class="card glass-card fun-category">
+              <div class="card-header">
+                <h3>📊 FUN WITH MANAGEMENT</h3>
+                <p class="card-description">ความสนุกในการจัดการและตัดสินใจ</p>
+              </div>
+              <div class="card-body">
+                <div class="fun-options">
+                  <label class="fun-chip" data-category="management" data-fun-id="action-queue">
+                    <input type="checkbox" name="funElements" value="action-queue">
+                    <span class="chip-content">
+                      <span class="chip-icon">📋</span>
+                      <span class="chip-label">Action Queue (ชุดคำสั่ง)</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="management" data-fun-id="drafting">
+                    <input type="checkbox" name="funElements" value="drafting">
+                    <span class="chip-content">
+                      <span class="chip-icon">🃏</span>
+                      <span class="chip-label">Drafting (เลือกการ์ด)</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="management" data-fun-id="deck-building">
+                    <input type="checkbox" name="funElements" value="deck-building">
+                    <span class="chip-content">
+                      <span class="chip-icon">📚</span>
+                      <span class="chip-label">Deck/Bag Building</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="management" data-fun-id="engine-building">
+                    <input type="checkbox" name="funElements" value="engine-building">
+                    <span class="chip-content">
+                      <span class="chip-icon">⚙️</span>
+                      <span class="chip-label">Engine Building</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="management" data-fun-id="worker-placement">
+                    <input type="checkbox" name="funElements" value="worker-placement">
+                    <span class="chip-content">
+                      <span class="chip-icon">👷</span>
+                      <span class="chip-label">Worker Placement</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fun with Component -->
+            <div class="card glass-card fun-category">
+              <div class="card-header">
+                <h3>🧩 FUN WITH COMPONENT</h3>
+                <p class="card-description">ความสนุกในการเล่นกับอุปกรณ์</p>
+              </div>
+              <div class="card-body">
+                <div class="fun-options">
+                  <label class="fun-chip" data-category="component" data-fun-id="dice">
+                    <input type="checkbox" name="funElements" value="dice">
+                    <span class="chip-content">
+                      <span class="chip-icon">🎲</span>
+                      <span class="chip-label">Dice Rolling</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="component" data-fun-id="dexterity">
+                    <input type="checkbox" name="funElements" value="dexterity">
+                    <span class="chip-content">
+                      <span class="chip-icon">🤹</span>
+                      <span class="chip-label">Dexterity (รูปทรง)</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="component" data-fun-id="map-movement">
+                    <input type="checkbox" name="funElements" value="map-movement">
+                    <span class="chip-content">
+                      <span class="chip-icon">🗺️</span>
+                      <span class="chip-label">Map Movement</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="component" data-fun-id="tile-laying">
+                    <input type="checkbox" name="funElements" value="tile-laying">
+                    <span class="chip-content">
+                      <span class="chip-icon">🧱</span>
+                      <span class="chip-label">Tile Laying</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="component" data-fun-id="cards">
+                    <input type="checkbox" name="funElements" value="cards">
+                    <span class="chip-content">
+                      <span class="chip-icon">🃏</span>
+                      <span class="chip-label">Card Management</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="component" data-fun-id="area-control">
+                    <input type="checkbox" name="funElements" value="area-control">
+                    <span class="chip-content">
+                      <span class="chip-icon">🏰</span>
+                      <span class="chip-label">Area Control</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="component" data-fun-id="paper-pencil">
+                    <input type="checkbox" name="funElements" value="paper-pencil">
+                    <span class="chip-content">
+                      <span class="chip-icon">✏️</span>
+                      <span class="chip-label">Paper & Pencil</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fun with Resource -->
+            <div class="card glass-card fun-category">
+              <div class="card-header">
+                <h3>💎 FUN WITH RESOURCE</h3>
+                <p class="card-description">ความสนุกในการเล่นกับทรัพยากร</p>
+              </div>
+              <div class="card-body">
+                <div class="fun-options">
+                  <label class="fun-chip" data-category="resource" data-fun-id="ownership">
+                    <input type="checkbox" name="funElements" value="ownership">
+                    <span class="chip-content">
+                      <span class="chip-icon">🏠</span>
+                      <span class="chip-label">Investment/Ownership</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="resource" data-fun-id="dynamic-value">
+                    <input type="checkbox" name="funElements" value="dynamic-value">
+                    <span class="chip-content">
+                      <span class="chip-icon">📈</span>
+                      <span class="chip-label">Dynamic Value</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="resource" data-fun-id="market">
+                    <input type="checkbox" name="funElements" value="market">
+                    <span class="chip-content">
+                      <span class="chip-icon">🏪</span>
+                      <span class="chip-label">Market/Trading</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="resource" data-fun-id="loans">
+                    <input type="checkbox" name="funElements" value="loans">
+                    <span class="chip-content">
+                      <span class="chip-icon">🏦</span>
+                      <span class="chip-label">Loans (กู้ยืม)</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="resource" data-fun-id="set-collection">
+                    <input type="checkbox" name="funElements" value="set-collection">
+                    <span class="chip-content">
+                      <span class="chip-icon">🎴</span>
+                      <span class="chip-label">Set Collection</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="resource" data-fun-id="upgrades">
+                    <input type="checkbox" name="funElements" value="upgrades">
+                    <span class="chip-content">
+                      <span class="chip-icon">⬆️</span>
+                      <span class="chip-label">Upgrades</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fun with Uncertainty -->
+            <div class="card glass-card fun-category">
+              <div class="card-header">
+                <h3>🎰 FUN WITH UNCERTAINTY</h3>
+                <p class="card-description">ความสนุกในการเผชิญความไม่แน่นอน</p>
+              </div>
+              <div class="card-body">
+                <div class="fun-options">
+                  <label class="fun-chip" data-category="uncertainty" data-fun-id="randomness">
+                    <input type="checkbox" name="funElements" value="randomness">
+                    <span class="chip-content">
+                      <span class="chip-icon">🎲</span>
+                      <span class="chip-label">Output Randomness</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="uncertainty" data-fun-id="events">
+                    <input type="checkbox" name="funElements" value="events">
+                    <span class="chip-content">
+                      <span class="chip-icon">⚡</span>
+                      <span class="chip-label">Random Events</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="uncertainty" data-fun-id="push-luck">
+                    <input type="checkbox" name="funElements" value="push-luck">
+                    <span class="chip-content">
+                      <span class="chip-icon">🍀</span>
+                      <span class="chip-label">Push Your Luck</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="uncertainty" data-fun-id="variable-setup">
+                    <input type="checkbox" name="funElements" value="variable-setup">
+                    <span class="chip-content">
+                      <span class="chip-icon">🔀</span>
+                      <span class="chip-label">Variable Setup</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="uncertainty" data-fun-id="rule-change">
+                    <input type="checkbox" name="funElements" value="rule-change">
+                    <span class="chip-content">
+                      <span class="chip-icon">📜</span>
+                      <span class="chip-label">Rule Changing</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="uncertainty" data-fun-id="matching">
+                    <input type="checkbox" name="funElements" value="matching">
+                    <span class="chip-content">
+                      <span class="chip-icon">🔗</span>
+                      <span class="chip-label">Matching/Trick Taking</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="uncertainty" data-fun-id="deduction">
+                    <input type="checkbox" name="funElements" value="deduction">
+                    <span class="chip-content">
+                      <span class="chip-icon">🔎</span>
+                      <span class="chip-label">Deduction (สืบสวน)</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="uncertainty" data-fun-id="comm-limits">
+                    <input type="checkbox" name="funElements" value="comm-limits">
+                    <span class="chip-content">
+                      <span class="chip-icon">🤫</span>
+                      <span class="chip-label">Communication Limits</span>
+                    </span>
+                  </label>
+                  <label class="fun-chip" data-category="uncertainty" data-fun-id="memory">
+                    <input type="checkbox" name="funElements" value="memory">
+                    <span class="chip-content">
+                      <span class="chip-icon">🧠</span>
+                      <span class="chip-label">Memory</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Details Sidebar -->
+          <aside class="fun-details-sidebar">
+            <!-- Image Card -->
+            <div class="card glass-card image-card hidden" id="funImageCard">
+              <img id="detailImage" class="detail-image-full" src="" alt="" />
+            </div>
+
+            <!-- Details Card -->
+            <div class="card glass-card details-card" id="funDetailsCard">
+              <div class="details-placeholder">
+                <div class="placeholder-icon">👉</div>
+                <p>เอาเมาส์วางบนตัวเลือก<br>เพื่อดูรายละเอียด</p>
+              </div>
+              <div class="details-content hidden" id="funDetailsContent">
+                <div class="details-header">
+                  <div class="details-icon" id="detailIcon">🎲</div>
+                  <h3 id="detailTitle">Title</h3>
+                </div>
+                <div class="details-body">
+                  <p id="detailDescription" class="detail-description">Description goes here...</p>
+                  <div class="detail-examples">
+                    <h4>ตัวอย่างเกม</h4>
+                    <div id="detailExamples" class="example-tags">
+                      <!-- Tags inserted via JS -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Step 4: MAKE IT -->
+      <section class="step-section hidden" id="step-4">
+        <div class="step-header">
+          <div class="step-badge">ขั้นที่ 4</div>
+          <h2 class="step-title">MAKE IT</h2>
+          <p class="step-subtitle">🔧 List Components - รายการอุปกรณ์และสรุปเกม</p>
+        </div>
+
+        <!-- Summary Card -->
+        <div class="card glass-card summary-card">
+          <div class="card-header">
+            <h3>📋 สรุปการออกแบบ</h3>
+          </div>
+          <div class="card-body">
+            <div id="designSummary" class="design-summary">
+              <p class="empty-state">กรุณากรอกข้อมูลในขั้นตอนก่อนหน้า</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Components List -->
+        <div class="card glass-card">
+          <div class="card-header">
+            <h3>🧩 รายการอุปกรณ์</h3>
+            <p class="card-description">ขีดเส้นใต้องค์ประกอบที่สำคัญและเขียนรายการอุปกรณ์</p>
+          </div>
+          <div class="card-body">
+            <div class="component-list">
+              <div class="component-item">
+                <input type="text" class="component-name" placeholder="ชื่ออุปกรณ์" data-save="components.0.name">
+                <input type="number" class="component-qty" placeholder="จำนวน" min="1" data-save="components.0.qty">
+                <button class="btn-icon remove-component" aria-label="ลบอุปกรณ์">×</button>
+              </div>
+            </div>
+            <button class="btn btn-secondary add-component" id="addComponentBtn">
+              <span class="icon">+</span> เพิ่มอุปกรณ์
+            </button>
+          </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="card glass-card">
+          <div class="card-header">
+            <h3>📝 หมายเหตุและไอเดียเพิ่มเติม</h3>
+          </div>
+          <div class="card-body">
+            <textarea id="notes" class="input-field notes-area"
+              placeholder="เขียนไอเดีย หมายเหตุ หรือสิ่งที่ต้องทดสอบ..." data-save="notes"></textarea>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Navigation -->
+    <nav class="bottom-nav">
+      <button class="btn btn-secondary" id="prevBtn" disabled>
+        <span class="icon">←</span> ก่อนหน้า
+      </button>
+      <div class="step-indicator">
+        <span id="currentStep">1</span> / 4
+      </div>
+      <button class="btn btn-primary" id="nextBtn">
+        ถัดไป <span class="icon">→</span>
+      </button>
+    </nav>
+
+    <!-- Export Modal -->
+    <div class="modal-overlay hidden" id="exportModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>📄 ส่งออกข้อมูล</h3>
+          <button class="btn-icon close-modal">×</button>
+        </div>
+        <div class="modal-body">
+          <pre id="exportContent" class="export-content"></pre>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="copyExportBtn">
+            📋 คัดลอก
+          </button>
+          <button class="btn btn-primary" id="downloadExportBtn">
+            💾 ดาวน์โหลด
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/main.js"></script>
+</body>
+
+</html>
